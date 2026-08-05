@@ -1,8 +1,8 @@
 export default function Footer() {
     return (
-        <footer className="bg-gray-800 text-white py-4">
+        <footer className="sticky bottom-0 bg-background border-t shadow-sm ">
             <div className="container mx-auto text-center">
-                <p>&copy; 2024 Meu Portifólio. Todos os direitos reservados.</p>  
+                <p>&copy;Portifólio. Todos os direitos reservados.</p>  
             </div>
         </footer>
     )

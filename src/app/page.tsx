@@ -1,3 +1,4 @@
+import { Section } from "lucide-react";
 import Link from "next/link";
 
 
@@ -5,7 +6,7 @@ export default function Home() {
   return (
 
   <div className="flex flex-col items-center justify-center min-h-screen py-2">
-  <main className="flex flex-col items-center justify-center w-full flex-1 px-20 text-center">
+  <section className="flex flex-col items-center justify-center w-full flex-1 px-20 text-center">
     <h1 className="text-6xl ">Bem vindo ao meu <span className="text-blue-600">Portifólio</span></h1>
     <p className="mt-3 text-2xl">Comece a construir seu portifólio hoje!</p>
 
@@ -20,7 +21,15 @@ export default function Home() {
               <p className="mt-4 text-xl"> gerenciar seu portifólio.(requer login)</p>
       </Link>
      </div>
-  </main>
+  </section>
+  <section>
+    <div className="w-full px-20 bg-secondary ">
+      <h2 className="text-4xl font-bold mb-4">Sobre o projeto </h2>
+      <p className="text-xl mb-4">Este projeto é um portifólio pessoal, desenvolvido com Next.js e Tailwind CSS. Ele serve como uma vitrine para meus trabalhos e projetos, permitindo que os visitantes explorem minhas habilidades e experiências.
+      </p>
+      <p className="text-xl">Explore as diferentes seções para conhecer mais sobre meu trabalho e experiência.</p>
+    </div>
+  </section>
  </div>
   );
 }
