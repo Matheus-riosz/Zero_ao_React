@@ -1,26 +1,42 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
+import { Button} from "@/components/ui/button";
+import Link from "next/dist/client/link";
 
+type PortifolioCardProps = {
+    id: string;
+    title: string;
+    description: string;
+    imageUrl: string;
 
-export function PortifolioCard() {
+    tags: string[];
+  };
+export function PortifolioCard({id, title, description, imageUrl, tags} : PortifolioCardProps) {
     return (
-        <Card>
-        <div>
-            <Image alt="Titulo do item do portifolio"
-            src=""/>
+        <Card className="overflow-hidden ">
+        <div className="relative h-48">
+            <Image alt="title"
+            src={imageUrl}
+            layout="fill"
+            objectFit="cover"
+            />
         </div>
         <CardHeader>
-            <CardTitle>Titulo</CardTitle>
-            <CardDescription>Descrição do item</CardDescription>
+            <CardTitle>{title}</CardTitle>
+            <CardDescription>{description}</CardDescription>
         </CardHeader>
         <CardContent>
-            <Badge>Tecnologia</Badge>
-            <Badge>React</Badge>
-            <Badge>Next.js</Badge>
-            <Badge>TypeScript</Badge>
+            <div className="flex flex-wrap gap-2">
+                {tags.map((tag) => (
+                    <Badge key={tag}>{tag}</Badge>
+                ))}
+            </div>
         </CardContent>
          <CardFooter>
+            <Button asChild>
+               <Link href={`/portifolio/${id}`}> Ver Detalhes</Link>
+            </Button>
         </CardFooter>
         </Card>
     )}
